@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DAFTAR PUSTAKA</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* BODY */
+body{
+    font-family:Georgia, serif;
+
+    background:linear-gradient(135deg,#061a44,#1e3a8a,#38bdf8);
+
+    color:white;
+
+    min-height:100vh;
+
+    padding:40px 20px 120px;
+
+    overflow-x:hidden;
+}
+
+/* JUDUL */
+.header{
+    width:100%;
+    text-align:center;
+    padding-top:20px;
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:clamp(22px,5vw,60px);
+    color:white; /* jadi putih */
+    text-shadow:2px 2px 6px rgba(0,0,0,0.6);
+    letter-spacing:3px;
+    font-family:Georgia, serif;
+}
+
+.header p{
+    margin-top:10px;
+    font-size:clamp(14px,2vw,22px);
+    text-shadow:2px 2px 6px black;
+    font-family:Arial, sans-serif;
+}
+
+/* BOX BESAR */
+.box{
+    width:100%;
+    max-width:1000px;
+
+    margin:auto;
+
+    background:rgba(255,255,255,0.12);
+
+    border:1px solid rgba(255,255,255,0.25);
+
+    border-radius:25px;
+
+    padding:25px;
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* ITEM LIST */
+.item{
+    padding:12px 0;
+
+    border-bottom:1px solid rgba(255,255,255,0.15);
+
+    font-size:15px;
+
+    line-height:1.7;
+
+    text-align:justify;
+}
+.item{
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+/* HAPUS BORDER TERAKHIR */
+.item:last-child{
+    border-bottom:none;
+}
+
+/* BACK BUTTON */
+.back-btn{
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    width:110px;
+
+    cursor:pointer;
+
+    transition:0.4s ease;
+
+    opacity:0;
+    visibility:hidden;
+
+    transform:translateY(30px);
+}
+
+/* MUNCUL SAAT SCROLL BAWAH */
+.back-btn.show{
+    opacity:1;
+    visibility:visible;
+
+    transform:translateY(0);
+}
+
+.back-btn:hover{
+    transform:scale(1.1);
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+
+    body{
+        padding:25px 15px 120px;
+    }
+
+    .item{
+        font-size:13px;
+        line-height:1.6;
+    }
+
+    .box{
+        padding:18px;
+    }
+
+    .header{
+        padding-top:15px;
+        margin-bottom:20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- JUDUL -->
+<div class="header">
+
+    <h1>DAFTAR PUSTAKA</h1>
+
+</div>
+
+<!-- BOX KOTAK BESAR -->
+<div class="box">
+
+    <div class="item">Dipiro, J.T., Dipiro, C.V., Wells, B.G., & Scwinghammer, T.L. (2017). Pharmacoteraphy Handbook Tenth Edition.</div>
+
+    <div class="item">Karyadi, T. H. (2017). Keberhasilan pengobatan antiretroviral (ARV). Jurnal Penyakit Dalam Indonesia, 4(1).</div>
+
+    <div class="item">Nurbaety, S. S., Nisa, H. K., Keb, S. T., Keb, M., Manalu, B. A. B., Khoiroh, B. N. A., ... & Keb, M. (2024). Buku ajar masalah dan gangguan pada sistem reproduksi. Nuansa Fajar Cemerlang.</div>
+
+    <div class="item">Octyvani, T. M., Purwoko, I. H., Devi, M., Yahya, Y. F., & Fitriani, F. (2022). ULKUS GENITAL: ETIOLOGI DAN DIAGNOSIS. MEDIA DERMATO-VENEREOLOGICA INDONESIANA, 123.</div>
+
+    <div class="item">Pratiwi, L., KM, M., & Harjanti, A. I. (2024). Mengenal menstruasi dan gangguannya. CV Jejak (Jejak Publisher).</div>
+
+    <div class="item">Pribakti, B. (2008). Tips & trik merawat organ intim wanita. Yogyakarta: Pustaka Ilmu.</div>
+
+    <div class="item">Purba, Y., & Mahyudi, M. (2018). Analisa Kadar Protozoa Usus Pada Masyarakat Usia 40-50 Tahun.</div>
+
+    <div class="item">Siregar, M. L. (2015). Kandidiasis Orofaring Pada HIV/AIDS. Cakradonya Dental Journal, 7(2).</div>
+
+    <div class="item">Verawaty, S. N., & Liswidyawati, R. (2012). Merawat dan menjaga kesehatan seksual wanita. PT Grafindo Media Pratama.</div>
+
+    <div class="item">https://www.youtube.com/@rst.wijayakusuma → https://youtu.be/mZbUjQx2lGU?si=jtJ1pj9jwASMsfGZ</div>
+
+    <div class="item">https://www.youtube.com/@creativelearning3d → https://youtube.com/shorts/LgInewYDnco?si=_E5N96ls23OcbU8a</div>
+
+</div>
+
+<!-- BACK -->
+<a href="halaman_kedua.html">
+    <img src="icon_back.png" class="back-btn" alt="Back">
+</a>
+
+<!-- SCRIPT: muncul saat sampai bawah -->
+<script>
+const backBtn = document.querySelector(".back-btn");
+
+function checkScroll(){
+    const scrollPos = window.innerHeight + window.scrollY;
+    const pageHeight = document.documentElement.scrollHeight;
+
+    if(scrollPos >= pageHeight - 5){
+        backBtn.classList.add("show");
+    } else {
+        backBtn.classList.remove("show");
+    }
+}
+
+window.addEventListener("scroll", checkScroll);
+window.addEventListener("resize", checkScroll);
+window.addEventListener("load", checkScroll);
+</script>
+
+</body>
+</html>

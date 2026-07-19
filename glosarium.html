@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GLOSARIUM</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* BODY */
+body{
+    font-family:Arial, sans-serif;
+
+    background:
+    linear-gradient(
+    180deg,
+    #0b2c66 0%,
+    #1f5ec4 45%,
+    #66b3ff 100%);
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    padding:40px 20px 120px;
+
+    color:white;
+}
+
+/* JUDUL */
+.header{
+    width:100%;
+    text-align:center;
+    padding-top:20px;
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:clamp(22px,5vw,60px);
+    color:white;
+    letter-spacing:4px;
+    text-shadow:2px 2px 6px rgba(0,0,0,0.6);
+    font-family:Georgia, serif;
+}
+.header p{
+    font-size:clamp(16px,2vw,28px);
+
+    text-shadow:2px 2px 5px black;
+
+    font-family:Georgia, serif;
+
+    line-height:1.5;
+}
+
+/* CONTAINER */
+.glosarium-container{
+    margin-top:120px;
+    width:100%;
+    max-width:1300px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit, minmax(300px, 1fr));
+
+    gap:25px;
+}
+
+/* CARD */
+.card{
+    background:rgba(255,255,255,0.15);
+
+    border:2px solid rgba(255,255,255,0.4);
+
+    border-radius:25px;
+
+    padding:25px;
+
+    backdrop-filter:blur(8px);
+
+    transition:0.3s ease;
+}
+
+/* HOVER */
+.card:hover{
+    transform:
+    translateY(-8px)
+    scale(1.02);
+
+    background:rgba(255,255,255,0.22);
+
+    box-shadow:
+    0 0 20px rgba(255,255,255,0.7);
+}
+
+/* ISTILAH */
+.istilah{
+    font-size:24px;
+
+    color:yellow;
+
+    font-weight:bold;
+
+    margin-bottom:12px;
+
+    text-shadow:2px 2px 5px black;
+
+    font-family:Georgia, serif;
+
+    text-align:center;
+}
+
+/* DEFINISI */
+.definisi{
+    font-size:16px;
+
+    line-height:1.9;
+
+    text-align:justify;
+
+    text-shadow:1px 1px 3px black;
+
+    font-family:'Varela Round', sans-serif;
+}
+
+/* BACK */
+.back-container{
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    cursor:pointer;
+
+    transition:0.4s ease;
+
+    z-index:100;
+
+    opacity:0;
+    visibility:hidden;
+
+    transform:translateY(30px);
+}
+
+/* BACK MUNCUL */
+.back-container.show{
+    opacity:1;
+    visibility:visible;
+
+    transform:translateY(0);
+}
+
+/* HOVER BACK */
+.back-container:hover{
+    transform:scale(1.1);
+}
+
+/* ICON BACK */
+.back-icon{
+    width:125px;
+}
+
+/* TABLET */
+@media(max-width:900px){
+
+    .glosarium-container{
+        grid-template-columns:
+        repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .card{
+        padding:22px;
+    }
+
+    .istilah{
+        font-size:22px;
+    }
+
+    .definisi{
+        font-size:15px;
+    }
+}
+
+/* HP */
+@media(max-width:600px){
+
+    body{
+        padding:
+        25px 15px 110px;
+    }
+
+    .header{
+        padding-top:15px;
+        margin-bottom:20px;
+    }
+
+    .glosarium-container{
+        grid-template-columns:1fr;
+
+        gap:18px;
+    }
+
+    .card{
+        padding:18px;
+
+        border-radius:20px;
+    }
+
+    .istilah{
+        font-size:19px;
+    }
+
+    .definisi{
+        font-size:14px;
+
+        line-height:1.8;
+    }
+
+    .back-icon{
+        width:58px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- JUDUL -->
+<div class="header">
+
+    <h1>GLOSARIUM</h1>
+
+</div>
+
+<!-- ISI -->
+<div class="glosarium-container">
+
+    <div class="card">
+        <div class="istilah">ARV (<i>Antiretroviral</i>)</div>
+        <div class="definisi">
+            Merupakan terapi terbaik bagi pasien terinfeksi <i>Human Immunodeficiency Virus</i> (HIV) (Karyadi, 2017).
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah"><i>Chancre</i></div>
+        <div class="definisi">
+            Luka kecil berbentuk seperti borok yang biasanya muncul pada tahap awal penyakit sifilis (Octyvani dkk., 2022)
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Endometrium</div>
+        <div class="definisi">
+            Lapisan paling dalam pada dinding rahim yang berfungsi sebagai tempat menempelnya embrio setelah pembuahan (Pratiwi et al., 2024)
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Estrogen</div>
+        <div class="definisi">
+            Hormon reproduksi wanita yang berperan dalam perkembangan organ reproduksi, mengatur siklus menstruasi, serta membantu pematangan sel telur dan penebalan dinding rahim (Verawaty & Liswidyawati, 2012).
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Fase Folikular</div>
+        <div class="definisi">
+            Fase dalam siklus menstruasi yang dimulai pada hari pertama menstruasi dan ditandai dengan pertumbuhan folikel di ovarium (Pratiwi et al., 2024)
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Fase Luteal</div>
+        <div class="definisi">
+            Fase setelah ovulasi yang ditandai dengan terbentuknya korpus luteum dan peningkatan hormon progesteron (Pratiwi et al., 2024)
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Fertilisasi</div>
+        <div class="definisi">
+            Proses peleburan sel sperma dan sel telur yang menghasilkan zigot.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Fimbriae</div>
+        <div class="definisi">
+            Bagian ujung tuba falopi berbentuk seperti jari-jari yang menangkap sel telur setelah ovulasi.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Folikel</div>
+        <div class="definisi">
+            Struktur kecil di dalam ovarium sebagai tempat pertumbuhan dan pematangan sel telur.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Genital</div>
+        <div class="definisi">
+            Organ reproduksi atau alat kelamin pada manusia, baik laki-laki maupun perempuan.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Hormon FSH (<i>Follicle Stimulating Hormone</i>)</div>
+        <div class="definisi">
+            Hormon yang merangsang pertumbuhan folikel di ovarium dan pembentukan sperma (Verawaty & Liswidyawati, 2012).
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Hormon LH (<i>Luteinizing Hormone</i></div>
+        <div class="definisi">
+            Hormon yang memicu ovulasi dan pembentukan korpus luteum (Verawaty & Liswidyawati, 2012).
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Infertilitas</div>
+        <div class="definisi">
+            kondisi ketika sel sperma atau sel telur mengalami gangguan sehingga proses fertilisasi tidak dapat berlangsung dengan baik.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Kandidiasis Orofaring</div>
+        <div class="definisi">
+            Infeksi oportunistik yang sering ditemukan pada pasien HIV/AIDS akibat jamur Candida (Siregar, 2015)
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Korpus Luteum</div>
+        <div class="definisi">
+            Struktur yang terbentuk dari sisa folikel setelah ovulasi dan menghasilkan progesteron.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Menstruasi</div>
+        <div class="definisi">
+            Proses keluarnya darah akibat peluruhan lapisan endometrium pada rahim (Pribakti, 2008)
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Oogenesis</div>
+        <div class="definisi">
+            Proses pembentukan dan pematangan sel telur di ovarium.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Ovulasi</div>
+        <div class="definisi">
+            Proses pelepasan sel telur matang dari ovarium menuju tuba falopi.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">PMS (<i>Premenstrual Syndrome</i>)</div>
+        <div class="definisi">
+            Kumpulan gejala fisik dan emosional sebelum menstruasi seperti nyeri dan perubahan suasana hati.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Progesteron</div>
+        <div class="definisi">
+            Hormon yang mempersiapkan dan menjaga ketebalan dinding rahim (Verawaty & Liswidyawati, 2012).
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Protozoa</div>
+        <div class="definisi">
+            Parasit yang tubuhnya terdiri atas satu sel.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Sel T</div>
+        <div class="definisi">
+            Jenis sel darah putih yang berperan penting dalam sistem kekebalan tubuh.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Sirosis</div>
+        <div class="definisi">
+            Penyakit hati patologis yang ditandai pembentukan jaringan fibrosa pada hepatosit.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Spermatogenesis</div>
+        <div class="definisi">
+            Proses pembentukan dan pematangan sel sperma di testis.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="istilah">Zigot</div>
+        <div class="definisi">
+            Sel hasil pembuahan sperma dan ovum sebagai tahap awal embrio.
+        </div>
+    </div>
+
+</div>
+
+<!-- BACK -->
+<div class="back-container"
+onclick="window.location.href='halaman_kedua.html'">
+
+    <img src="icon_back.png" class="back-icon">
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+
+const backButton = document.querySelector(".back-container");
+
+window.addEventListener("scroll", () => {
+
+    // Tinggi scroll saat ini
+    const scrollPosition = window.innerHeight + window.scrollY;
+
+    // Tinggi total halaman
+    const pageHeight = document.body.offsetHeight;
+
+    // Jika sudah mentok bawah
+    if(scrollPosition >= pageHeight - 10){
+
+        backButton.classList.add("show");
+
+    } 
+    
+    else{
+
+        backButton.classList.remove("show");
+
+    }
+
+});
+
+</script>
+</body>
+</html>

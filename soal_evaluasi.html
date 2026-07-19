@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kuis Evaluasi AR</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#06b6d4);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    padding:20px 0;
+}
+
+/* CONTAINER */
+.container{
+    width:92%;
+    max-width:900px;
+}
+
+/* CARD */
+.card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* PAGE */
+.page{
+    display:none;
+}
+
+.active{
+    display:block;
+}
+
+/* JUDUL */
+h2{
+    text-align:center;
+    font-size:clamp(20px, 2vw, 28px);
+    margin-bottom:15px;
+}
+
+/* INSTRUKSI */
+.instruksi-box{
+    background:rgba(255,255,255,0.10);
+    padding:20px;
+    border-radius:15px;
+    line-height:1.8;
+    font-size:clamp(13px, 1.2vw, 16px);
+}
+
+/* START */
+.start-btn{
+    width:100%;
+    padding:14px;
+    margin-top:20px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(90deg,#22c55e,#16a34a);
+    color:white;
+    font-size:clamp(13px, 1.2vw, 16px);
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.start-btn:hover{
+    transform:scale(1.02);
+}
+
+/* SOAL */
+.question{
+    font-size:clamp(15px, 1.5vw, 20px);
+    font-weight:600;
+    margin-bottom:20px;
+    line-height:1.7;
+}
+
+/* JAWABAN */
+.answer-btn{
+    width:100%;
+    margin:10px 0;
+    padding:14px;
+    border:none;
+    border-radius:15px;
+    font-size:clamp(12px, 1.1vw, 15px);
+    cursor:pointer;
+    background:rgba(255,255,255,0.95);
+    color:#111;
+    transition:0.2s;
+
+    text-align:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    line-height:1.6;
+}
+
+.answer-btn:hover{
+    transform:scale(1.02);
+}
+
+/* BENAR SALAH */
+.correct{
+    background:#22c55e !important;
+    color:white;
+}
+
+.wrong{
+    background:#ef4444 !important;
+    color:white;
+}
+
+/* NEXT */
+.next-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:#3b82f6;
+    color:white;
+    font-weight:600;
+    font-size:clamp(12px, 1.1vw, 15px);
+    cursor:pointer;
+    margin-top:15px;
+    display:none;
+    transition:0.3s;
+}
+
+.next-btn:hover{
+    transform:scale(1.02);
+}
+
+/* HASIL */
+.score-box{
+    text-align:center;
+}
+
+/* SKOR */
+#scoreText{
+    font-size:clamp(28px, 4vw, 42px);
+    font-weight:900;
+    margin-top:20px;
+    letter-spacing:1px;
+    color:#ffffff;
+    text-shadow:0 5px 15px rgba(0,0,0,0.5);
+}
+
+/* BACK ICON */
+.back-icon{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+}
+
+.back-icon img{
+    width:clamp(70px, 12vw, 135px);
+    cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+
+    body{
+        align-items:flex-start;
+    }
+
+    .card{
+        padding:20px;
+        border-radius:20px;
+    }
+
+    .instruksi-box{
+        padding:15px;
+    }
+
+    .answer-btn{
+        padding:12px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<!-- INSTRUKSI -->
+<div id="intro" class="page active">
+
+    <h2>PANDUAN PENGERJAAN</h2>
+
+    <div class="instruksi-box">
+
+        ✨ Selamat datang di Evaluasi Interaktif!<br><br>
+
+        ✔Jumlah soal terdiri atas 15 soal pilihan ganda.<br>
+        ✔Kerjakan setiap soal dengan teliti.<br>
+        ✔Pilih salah satu jawaban yang benar.<br>
+        ✔Jawaban yang benar akan diberi tanda ✔ berwarna hijau.<br>
+        ✔Jawaban yang salah akan dikunci dan jawaban yang benar akan ditampilkan.<br>
+        ✔Kerjakan seluruh soal hingga selesai untuk melihat score akhir.<br>
+        ✔Score akan dihitung secara otomatis berdasarkan jumlah jawaban benar dari 15 soal.<br>
+        ✔Hasil skor akhir akan dilaporkan kepada guru.
+
+    </div>
+
+    <button class="start-btn" onclick="startQuiz()">
+        🚀 MULAI KUIS
+    </button>
+
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="page">
+
+    <div class="question" id="question"></div>
+
+    <div id="answers"></div>
+
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+        SOAL BERIKUTNYA
+    </button>
+
+</div>
+
+<!-- HASIL -->
+<div id="result" class="page score-box">
+
+    <h2>🎯 HASIL EVALUASI</h2>
+
+    <p id="scoreText"></p>
+
+    <div class="back-icon">
+        <a href="halaman_kedua.html">
+            <img src="icon_back.png" alt="Back">
+        </a>
+    </div>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+const quiz=[
+
+{
+q:"<i>Kondiloma akuminata</i> merupakan penyakit menular seksual yang disebabkan oleh infeksi HPV dan ditandai munculnya kutil pada area genital. Jika tidak ditangani dengan baik, maka dampak yang mungkin terjadi adalah …",
+a:[
+"Kutil hilang dengan sendirinya tanpa risiko",
+"Risiko terjadinya kanker pada organ reproduksi",
+"Meningkatnya produksi sel darah merah",
+"Sistem reproduksi menjadi lebih kuat"
+],
+c:1
+},
+
+{
+q:"<i>Human Papillomavirus (HPV)</i> merupakan salah satu penyebab penyakit pada sistem reproduksi yang ditandai dengan munculnya kutil pada area genital dan dapat meningkatkan risiko kanker pada organ reproduksi tertentu. Penyebab penyakit tersebut adalah …",
+a:[
+"Virus",
+"Bakteri",
+"Jamur",
+"Protozoa"
+],
+c:0
+},
+
+{
+q:"Dalam sistem reproduksi pria, bagian yang memiliki fungsi utama untuk menghasilkan sel sperma sebagai sel kelamin jantan adalah …",
+a:[
+"Uretra",
+"Testis",
+"Vagina",
+"Uterus"
+],
+c:1
+},
+
+{
+q:"Perilaku seseorang yang sering berganti pasangan tanpa menggunakan alat pelindung seperti kondom dapat meningkatkan risiko tertular penyakit menular seksual seperti gonore dan HPV karena …",
+a:[
+"Adanya kontak langsung dengan cairan tubuh terinfeksi",
+"Meningkatkan daya tahan tubuh",
+"Menurunkan produksi hormon",
+"Meningkatkan fungsi hati"
+],
+c:0
+},
+
+{
+q:"Testis merupakan organ penting dalam sistem reproduksi pria yang berfungsi menghasilkan sperma. Jika testis mengalami gangguan fungsi, maka dampak utama yang akan terjadi adalah …",
+a:[
+"Peningkatan produksi hormon insulin dalam tubuh",
+"Gangguan pernapasan",
+"Tidak terbentuknya sperma",
+"Terjadinya perubahan warna darah menjadi lebih pekat"
+],
+c:2
+},
+
+{
+q:"Dalam siklus menstruasi, lapisan dinding rahim (<i>endometrium</i>) akan menebal untuk mempersiapkan kemungkinan kehamilan. Jika tidak terjadi pembuahan, maka yang akan terjadi adalah …",
+a:[
+"Endometrium akan tetap menebal dan tidak berubah",
+"Endometrium akan luruh dan keluar sebagai darah menstruasi",
+"Ovum berubah menjadi embrio tanpa sperma",
+"Rahim langsung membentuk zigot baru"
+],
+c:1
+},
+
+{
+q:"Vagina merupakan bagian dari sistem reproduksi wanita yang memiliki fungsi utama sebagai …",
+a:[
+"Tempat pembentukan sel telur",
+"Saluran masuk sperma dan jalan lahir bayi",
+"Tempat produksi hormon testosteron",
+"Tempat penyimpanan urine"
+],
+c:1
+},
+
+{
+q:"Uterus (rahim) adalah organ reproduksi wanita yang berfungsi untuk …",
+a:[
+"Tempat keluarnya urine",
+"Tempat pembentukan sperma",
+"Tempat berkembangnya janin selama kehamilan",
+"Tempat masuknya sperma pertama kali"
+],
+c:2
+},
+
+{
+q:"Proses penting dalam reproduksi manusia yang terjadi ketika sel sperma bertemu dengan sel telur dan membentuk zigot disebut …",
+a:[
+"Ovulasi",
+"Menstruasi",
+"Implantasi",
+"Fertilisasi"
+],
+c:3
+},
+
+{
+q:"Dalam upaya menjaga kesehatan sistem reproduksi, tindakan yang paling tepat untuk mencegah penyakit menular seksual seperti HPV dan gonore adalah …",
+a:[
+"Menghindari minum air putih terlalu banyak agar keseimbangan hormon terjaga",
+"Menghindari perilaku seksual berisiko dan menggunakan kondom",
+"Meningkatkan konsumsi makanan berlemak agar daya tahan tubuh meningkat",
+"Sering berganti pasangan agar sistem imun lebih aktif mengenali infeksi"
+],
+c:1
+},
+
+{
+q:"Apabila saluran <i>vas deferens</i> mengalami gangguan atau penyumbatan, maka proses pengeluaran sperma dari testis menuju uretra akan terganggu sehingga berdampak pada …",
+a:[
+"Sperma tidak dapat dikeluarkan",
+"Sperma langsung ke ovarium",
+"Sperma berubah menjadi sel telur",
+"Fertilisasi terjadi di uretra"
+],
+c:0
+},
+
+{
+q:"Penyakit menular seksual yang ditandai dengan munculnya luka kecil pada area genital, ruam pada kulit, serta dapat menyerang organ tubuh jika tidak diobati adalah …",
+a:[
+"HIV",
+"Gonore",
+"Sifilis",
+"Kandidiasis"
+],
+c:2
+},
+
+{
+q:"Dalam proses reproduksi manusia, bagian yang memiliki peran paling penting dalam terjadinya fertilisasi karena menjadi tempat bertemunya sperma dan sel telur adalah …",
+a:[
+"Tuba fallopi",
+"Vagina",
+"Uretra",
+"Testis"
+],
+c:0
+},
+
+{
+q:"Hormon dalam tubuh wanita berperan mengatur siklus menstruasi. Ketika kadar hormon progesteron dan estrogen menurun, maka yang terjadi pada tubuh wanita adalah …",
+a:[
+"Endometrium semakin menebal untuk persiapan kehamilan",
+"Endometrium berubah menjadi jaringan otot pada rahim",
+"Endometrium meluruh dan terjadi menstruasi",
+"Endometrium meningkatkan produksi sel darah merah secara langsung"
+],
+c:2
+},
+
+{
+q:"Jika tuba fallopi mengalami penyumbatan, maka proses reproduksi yang paling terpengaruh adalah proses pertemuan antara sperma dan sel telur yang disebut fertilisasi, sehingga kemungkinan yang terjadi adalah …",
+a:[
+"Fertilisasi tidak dapat berlangsung",
+"Pembuahan tetap terjadi di uterus",
+"Ovulasi berhenti total",
+"Menstruasi dapat terganggu"
+],
+c:0
+}
+
+];
+
+let i=0;
+let score=0;
+
+function startQuiz(){
+
+document.getElementById("intro").classList.remove("active");
+document.getElementById("quiz").classList.add("active");
+
+load();
+
+}
+
+function load(){
+
+document.getElementById("nextBtn").style.display="none";
+
+let q=quiz[i];
+
+document.getElementById("question").innerHTML=
+"Soal "+(i+1)+" / 15<br><br>"+q.q;
+
+let box=document.getElementById("answers");
+
+box.innerHTML="";
+
+q.a.forEach((a,idx)=>{
+
+let b=document.createElement("button");
+
+b.classList.add("answer-btn");
+
+/* DIGANTI MENJADI HTML */
+b.innerHTML=a;
+
+b.onclick=()=>check(b,idx);
+
+box.appendChild(b);
+
+});
+
+}
+
+function check(btn,idx){
+
+let c=quiz[i].c;
+
+let all=document.querySelectorAll(".answer-btn");
+
+all.forEach((b,j)=>{
+
+b.disabled=true;
+
+if(j===c){
+
+b.classList.add("correct");
+
+}
+
+});
+
+if(idx===c){
+
+score++;
+
+btn.innerHTML+=" ✔";
+
+}else{
+
+btn.classList.add("wrong");
+
+btn.innerHTML+=" ❌";
+
+}
+
+document.getElementById("nextBtn").style.display="block";
+
+}
+
+function nextQuestion(){
+
+i++;
+
+if(i<quiz.length){
+
+load();
+
+}else{
+
+document.getElementById("quiz").classList.remove("active");
+
+document.getElementById("result").classList.add("active");
+
+document.getElementById("scoreText").innerHTML=
+"SCORE: "+score+" / 15";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

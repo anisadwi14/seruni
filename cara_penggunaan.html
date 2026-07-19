@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+
+<!-- RESPONSIVE FULL DEVICE -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>Cara Penggunaan Web AR</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+/* BODY */
+body{
+    min-height:100vh;
+    width:100%;
+    background:linear-gradient(135deg,#0f172a,#1e40af,#06b6d4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:clamp(10px,3vw,25px);
+    overflow-x:hidden;
+    position:relative;
+}
+
+/* BACKGROUND EFFECT */
+body::before,
+body::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    filter:blur(100px);
+    opacity:0.35;
+    z-index:0;
+}
+
+body::before{
+    width:clamp(150px,30vw,250px);
+    height:clamp(150px,30vw,250px);
+    background:#38bdf8;
+    top:-50px;
+    left:-50px;
+}
+
+body::after{
+    width:clamp(180px,35vw,300px);
+    height:clamp(180px,35vw,300px);
+    background:#a855f7;
+    bottom:-80px;
+    right:-80px;
+}
+
+/* CONTAINER */
+.container{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:900px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:clamp(15px,3vw,30px);
+    padding:clamp(15px,4vw,40px);
+    color:white;
+    box-shadow:0 10px 35px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    margin-bottom:clamp(15px,3vw,30px);
+}
+
+.title h1{
+    font-size:clamp(20px,5vw,40px);
+    font-weight:700;
+}
+
+.title p{
+    font-size:clamp(12px,2vw,16px);
+    opacity:0.9;
+}
+
+/* LIST */
+.list{
+    margin-top:20px;
+}
+
+.item{
+    background:rgba(255,255,255,0.08);
+    padding:clamp(12px,3vw,18px);
+    margin-bottom:15px;
+    border-radius:15px;
+    display:flex;
+    gap:15px;
+    align-items:flex-start;
+    transition:0.3s;
+}
+
+.item:hover{
+    transform:translateX(5px);
+    background:rgba(255,255,255,0.15);
+}
+
+/* NUMBER */
+.number{
+    min-width:35px;
+    height:35px;
+    border-radius:50%;
+    background:#22c55e;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    color:white;
+    flex-shrink:0;
+}
+
+/* TEXT */
+.item p{
+    font-size:clamp(13px,2vw,17px);
+    line-height:1.7;
+}
+
+/* BACK BUTTON */
+.back{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+}
+
+/* UKURAN BACK DIPERKECIL */
+.back a img{
+    width:110px;
+    height:110px;
+    object-fit:contain;
+    transition:0.3s;
+    filter:drop-shadow(0 8px 15px rgba(0,0,0,0.35));
+}
+
+.back a img:hover{
+    transform:scale(1.1);
+}
+
+/* RESPONSIVE TABLET */
+@media (max-width:768px){
+
+    .item{
+        flex-direction:row;
+    }
+
+    .back a img{
+        width:90px;
+        height:90px;
+    }
+}
+
+/* RESPONSIVE HP */
+@media (max-width:480px){
+
+    .item{
+        flex-direction:row;
+        gap:10px;
+    }
+
+    .number{
+        width:30px;
+        height:30px;
+        font-size:13px;
+    }
+
+    .container{
+        padding:18px;
+    }
+
+    .back a img{
+        width:75px;
+        height:75px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="title">
+        <h1>📘 PEDOMAN PENGGUNAAN WEB AR</h1>
+    </div>
+
+    <div class="list">
+
+        <div class="item">
+            <div class="number">1</div>
+            <p>Gunakan perangkat seperti smartphone, tablet, dan laptop yang memiliki koneksi internet stabil.</p>
+        </div>
+
+        <div class="item">
+            <div class="number">2</div>
+            <p>Jika menggunakan smartphone atau tablet, ubahlah posisi layar menjadi landscape untuk mendapatkan tampilan yang lebih optimal.</p>
+        </div>
+
+        <div class="item">
+            <div class="number">3</div>
+            <p>Buka <i>website Augmented Reality</i> melalui browser/<i>chrome</i> pada perangkat yang digunakan.</p>
+        </div>
+
+        <div class="item">
+            <div class="number">4</div>
+            <p>Bacalah petunjuk dan informasi pada halaman utama sebelum menggunakan media.</p>
+        </div>
+
+        <div class="item">
+            <div class="number">5</div>
+            <p>Tekan tombol START untuk memulai pembelajaran.</p>
+        </div>
+
+        <div class="item">
+            <div class="number">6</div>
+            <p>Pilih fitur atau materi yang ingin dipelajari.</p>
+        </div>
+
+        <div class="item">
+            <div class="number">7</div>
+            <p>Gunakan dua jari untuk melakukan <i>zoom in</i>, <i>zoom out</i>, dan memutar pada objek AR.</p>
+        </div>
+
+        <div class="item">
+            <div class="number">8</div>
+            <p>Gunakan media secara berurutan agar lebih mudah dipahami.</p>
+        </div>
+
+        <div class="item">
+            <div class="number">9</div>
+            <p>Kerjakan soal evaluasi setelah memahami seluruh materi.</p>
+        </div>
+
+        <div class="item">
+            <div class="number">10</div>
+            <p>Tutup <i>website</i> setelah selesai menggunakan media.</p>
+        </div>
+
+    </div>
+
+    <!-- BACK -->
+    <div class="back">
+        <a href="halaman_utama.html">
+            <img src="icon_back.png" alt="Back">
+        </a>
+    </div>
+
+</div>
+</body>
+</html>

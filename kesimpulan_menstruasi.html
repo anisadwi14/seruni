@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kesimpulan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+    color:white;
+    overflow-x:hidden;
+
+    /* AGAR SCROLL HP LEBIH HALUS */
+    overscroll-behavior-y:contain;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    padding:40px 20px 10px;
+}
+
+.header h1{
+    font-size:clamp(24px,4vw,40px);
+    letter-spacing:1px;
+    color:white;
+    text-shadow:2px 2px 5px rgba(0,0,0,0.7);
+}
+
+.gambar-tengah{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:20px;
+    text-align:center;
+    padding:0 15px;
+}
+
+.gambar-tengah img{
+    width:100%;
+    max-width:380px;
+    height:auto;
+    border-radius:10px;
+}
+
+.caption{
+    margin-top: 10px;
+    font-size: 14px;
+    color: white;
+    text-align: center;
+    font-style: italic;
+}
+
+/* CARD CONTAINER */
+.container{
+    width:100%;
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+    display:responsive;
+    flex-direction:column;
+    gap:15px;
+
+    /* AGAR ADA RUANG UNTUK TOMBOL BACK */
+    padding-bottom:120px;
+}
+
+/* CARD STYLE */
+.card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:15px;
+    padding:18px 20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.card:hover{
+    background:rgba(255,255,255,0.18);
+}
+
+/* JUDUL CARD */
+.card h3{
+    margin-bottom:8px;
+    font-size:clamp(15px,1.5vw,18px);
+    color:#d4af37;
+    text-shadow:1px 1px 4px rgba(0,0,0,0.8);
+    line-height:1.5;
+}
+
+/* TEKS */
+.card p{
+    font-size:clamp(13px,1.2vw,16px);
+    line-height:1.8;
+    opacity:0.95;
+    text-align:justify;
+}
+
+/* BACK BUTTON */
+#backBtn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+
+    border:none;
+    background:transparent;
+    cursor:pointer;
+
+    opacity:0;
+    visibility:hidden;
+
+    transform:translateY(40px);
+
+    transition:0.5s ease;
+
+    z-index:999;
+}
+
+/* SAAT MUNCUL */
+#backBtn.show{
+    opacity:1;
+    visibility:visible;
+
+    transform:translateY(0);
+}
+
+#backBtn img{
+    width:clamp(70px,12vw,135px);
+
+    filter:drop-shadow(0 5px 10px rgba(0,0,0,0.4));
+
+    transition:0.3s;
+}
+
+#backBtn img:hover{
+    transform:scale(1.08);
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+
+    .gambar-tengah img{
+        max-width:280px;
+    }
+
+    .caption{
+        font-size:12px;
+    }
+
+}
+@media(max-width:600px){
+
+    .header{
+        padding:30px 15px 10px;
+    }
+
+    .container{
+        padding:15px;
+        padding-bottom:110px;
+    }
+
+    .card{
+        padding:16px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>SIKLUS MENSTRUASI</h1>
+</div>
+
+<div class="gambar-tengah">
+    <img src="penanggalan_mens.jpg" alt="Gambar">
+    <p class="caption">
+        "Tahapan Siklus Menstruasi"
+    </p>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <h3>🎯<b>Pembentukan & Perkembangan Sel Telur</b></h3>
+        <p>Proses dimulai dari hormon FSH (<i>Follicle Stimulating Hormone</i>) yang diproduksi oleh kelenjar hipofisis di otak. Hormon ini merangsang folikel di ovarium untuk tumbuh dan mematangkan sel telur. Folikel yang berkembang juga menghasilkan hormon estrogen yang membantu mempersiapkan dinding rahim.</p>
+    </div>
+
+    <div class="card">
+        <h3>🎯<b>Ovulasi</b></h3>
+        <p>Ketika kadar estrogen meningkat, otak menghasilkan hormon LH (<i>Luteinizing Hormone</i>). Hormon LH memicu pelepasan sel telur matang dari ovarium menuju tuba falopi. Tahap ini disebut ovulasi.</p>
+    </div>
+
+    <div class="card">
+        <h3>🎯<b>Perjalanan Sel Telur</b></h3>
+        <p>Setelah ovulasi, sel telur bergerak melalui tuba falopi menuju rahim. Pada tahap ini, pembuahan dapat terjadi apabila sel telur bertemu dengan sperma di tuba falopi.</p>
+    </div>
+
+    <div class="card">
+        <h3>🎯<b>Penebalan Endometrium</b></h3>
+        <p>Setelah ovulasi, folikel berubah menjadi korpus luteum yang menghasilkan hormon progesteron. Hormon ini berfungsi menebalkan dan menjaga dinding rahim agar siap menerima embrio jika terjadi pembuahan.</p>
+    </div>
+
+    <div class="card">
+        <h3>🎯<b>Tidak Terjadi Pembuahan</b></h3>
+        <p>Jika sel telur tidak dibuahi, korpus luteum akan menyusut sehingga kadar hormon estrogen dan progesteron menurun. Akibatnya, dinding rahim tidak dapat dipertahankan dan mulai meluruh.</p>
+    </div>
+
+    <div class="card">
+        <h3>🎯<b>Menstruasi</b></h3>
+        <p>Lapisan dinding rahim yang meluruh keluar melalui vagina sebagai darah menstruasi. Setelah menstruasi selesai, hormon FSH kembali meningkat dan siklus menstruasi dimulai lagi dari awal.</p>
+    </div>
+
+</div>
+
+<!-- BACK BUTTON -->
+<button id="backBtn" onclick="location.href='halaman_kedua.html'">
+
+    <img src="icon_back.png" alt="Back">
+
+</button>
+
+<script>
+
+/* BACK MUNCUL SAAT HAMPIR MENTOK BAWAH */
+
+window.addEventListener("scroll", function(){
+
+    const tombol =
+    document.getElementById("backBtn");
+
+    const posisiScroll =
+    window.innerHeight + window.pageYOffset;
+
+    const tinggiHalaman =
+    document.documentElement.scrollHeight;
+
+    /* DIKASIH TOLERANSI 20PX AGAR HP TERBACA */
+    if(posisiScroll >= tinggiHalaman - 20){
+
+        tombol.classList.add("show");
+
+    }else{
+
+        tombol.classList.remove("show");
+    }
+
+});
+
+</script>
+
+</body>
+</html>

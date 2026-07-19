@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+
+<!-- RESPONSIVE SEMUA GADGET -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PROSES FERTILISASI</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html, body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:black;
+}
+
+/* BODY */
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* VIDEO RESPONSIVE */
+video{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+/* ICON BACK */
+.back-btn{
+    position:fixed;
+
+    right:2vw;
+    bottom:2vw;
+
+    width:8vw;
+    min-width:70px;
+    max-width:120px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    z-index:10;
+}
+
+.back-btn:hover{
+    transform:scale(1.12);
+}
+
+/* TABLET */
+@media(max-width:900px){
+
+    .back-btn{
+        width:10vw;
+    }
+}
+
+/* HP */
+@media(max-width:600px){
+
+    .back-btn{
+        width:14vw;
+        min-width:60px;
+    }
+
+    video{
+        object-fit:contain;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO -->
+<video controls autoplay>
+    <source src="video_fertilisasi.mp4" type="video/mp4">
+</video>
+
+<!-- ICON BACK -->
+<img src="icon_next.png"
+class="back-btn"
+onclick="window.location.href='kesimpualan_fertilisasi.html'">
+
+</body>
+</html>

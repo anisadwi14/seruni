@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+
+<!-- RESPONSIVE ALL DEVICE -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Capaian & Tujuan Pembelajaran</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+html,body{
+    width:100%;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+}
+
+/* BACKGROUND */
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e40af,#06b6d4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    position:relative;
+}
+
+/* EFFECT */
+body::before,
+body::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    filter:blur(100px);
+    opacity:0.35;
+    z-index:0;
+}
+
+body::before{
+    width:250px;
+    height:250px;
+    background:#38bdf8;
+    top:-60px;
+    left:-60px;
+}
+
+body::after{
+    width:300px;
+    height:300px;
+    background:#a855f7;
+    bottom:-80px;
+    right:-80px;
+}
+
+/* CONTAINER */
+.container{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:1000px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:30px;
+    padding:clamp(18px,4vw,40px);
+    box-shadow:0 10px 35px rgba(0,0,0,0.3);
+    color:white;
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.title h1{
+    font-size:clamp(20px,5vw,42px);
+    line-height:1.4;
+}
+
+.title p{
+    font-size:clamp(12px,2vw,18px);
+    opacity:0.9;
+    margin-top:8px;
+}
+
+/* CARD */
+.card{
+    background:rgba(255,255,255,0.08);
+    border-radius:25px;
+    padding:clamp(18px,3vw,30px);
+    margin-bottom:25px;
+}
+
+/* HEADER */
+.card-header{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+/* ICON */
+.icon{
+    width:clamp(45px,8vw,60px);
+    height:clamp(45px,8vw,60px);
+    border-radius:50%;
+    background:linear-gradient(135deg,#38bdf8,#2563eb);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:clamp(20px,4vw,28px);
+    flex-shrink:0;
+}
+
+/* TEXT */
+.card h2{
+    font-size:clamp(18px,4vw,32px);
+    line-height:1.4;
+    word-break:break-word;
+}
+
+.card p{
+    font-size:clamp(13px,2vw,18px);
+    line-height:1.9;
+    text-align:justify;
+    word-break:break-word;
+}
+
+/* LIST */
+ul{
+    list-style:none;
+    margin-top:10px;
+}
+
+ul li{
+    position:relative;
+    background:rgba(255,255,255,0.08);
+    padding:18px 20px 18px 60px;
+    margin-bottom:15px;
+    border-radius:18px;
+
+    font-size:clamp(13px,2vw,18px);
+    line-height:1.8;
+
+    word-break:break-word;
+}
+
+/* ICON LIST */
+ul li::before{
+    content:"✓";
+    position:absolute;
+    left:18px;
+    top:18px;
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    background:#22c55e;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    color:white;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    margin-top:20px;
+    margin-bottom:10px;
+    opacity:0.85;
+
+    font-size:clamp(12px,2vw,16px);
+    line-height:1.7;
+}
+
+/* =========================
+   BACK BUTTON
+========================= */
+.back-wrapper{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    margin-top:5px;
+}
+
+.back-button{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    animation:floatBtn 2s ease-in-out infinite;
+    transition:0.3s;
+    text-decoration:none;
+}
+
+.back-button:hover{
+    transform:scale(1.1);
+}
+
+/* BACK RESPONSIVE */
+.back-button img{
+    width:clamp(70px,18vw,110px);
+    height:auto;
+    object-fit:contain;
+    filter:drop-shadow(0 8px 15px rgba(0,0,0,0.35));
+}
+
+/* ANIMATION */
+@keyframes floatBtn{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-6px);}
+    100%{transform:translateY(0);}
+}
+
+/* TABLET */
+@media (max-width:768px){
+
+    body{
+        padding:15px;
+        align-items:flex-start;
+    }
+
+    .container{
+        border-radius:22px;
+    }
+
+    .card-header{
+        gap:12px;
+    }
+}
+
+/* HP */
+@media (max-width:480px){
+
+    body{
+        padding:10px;
+    }
+
+    .container{
+        padding:15px;
+        border-radius:18px;
+    }
+
+    .title{
+        margin-bottom:25px;
+    }
+
+    .card{
+        border-radius:18px;
+        padding:16px;
+    }
+
+    ul li{
+        padding:14px 14px 14px 50px;
+    }
+
+    ul li::before{
+        width:24px;
+        height:24px;
+        left:14px;
+        top:14px;
+        font-size:13px;
+    }
+
+    .card-header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .icon{
+        margin-bottom:5px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="title">
+        <h1>📚 CAPAIAN & TUJUAN PEMBELAJARAN</h1>
+        <p>Materi Sistem Reproduksi Manusia</p>
+    </div>
+
+    <!-- CAPAIAN -->
+    <div class="card">
+
+        <div class="card-header">
+            <div class="icon">🎯</div>
+            <h2>CAPAIAN PEMBELAJARAN</h2>
+        </div>
+
+        <p>
+            Pada akhir fase D, peserta didik mampu mengidentifikasi sistem organisasi kehidupan serta melakukan analisis untuk menemukan keterkaitan sistem organ dengan fungsinya serta kelainan atau gangguan yang muncul pada sistem organ tertentu seperti sistem pencernaan, sistem peredaran darah, sistem pernafasan, dan sistem reproduksi.
+        </p>
+
+    </div>
+
+    <!-- TUJUAN -->
+    <div class="card">
+
+        <div class="card-header">
+            <div class="icon">🚀</div>
+            <h2>TUJUAN PEMBELAJARAN</h2>
+        </div>
+
+        <ul>
+            <li>Peserta didik mampu menjelaskan bagian-bagian sistem reproduksi manusia beserta fungsinya.</li>
+            <li>Peserta didik mampu mengidentifikasi penyakit pada sistem reproduksi manusia.</li>
+            <li>Peserta didik mampu menganalisis tahapan proses fertilisasi dan siklkus menstruasi pada manusia.</li>
+        </ul>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        ✨ Media Pembelajaran Interaktif <i>Augmented Reality</i> ✨
+    </div>
+
+    <!-- BUTTON BACK -->
+    <div class="back-wrapper">
+        <a href="halaman_utama.html" class="back-button">
+            <img src="icon_back.png" alt="Back">
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
